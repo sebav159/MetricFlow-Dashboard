@@ -1,73 +1,49 @@
-# Dashboard de Gestión de TI (MetricFlow) 📊
+# MetricFlow Dashboard
 
-Este proyecto es un **Dashboard Interactivo** construido en React diseñado para visualizar y analizar métricas críticas del equipo de Soporte y TI, como tiempos de resolución (MTTR), incidencias críticas, requerimientos y los principales clientes/áreas afectadas.
+![MetricFlow Logo](public/vite.svg)
 
-Gracias a la reciente refactorización, el proyecto respeta una arquitectura modular **Feature-based** que escala fácilmente para aplicaciones de nivel empresarial.
+Un tablero analítico (Dashboard) vanguardista diseñado para el ecosistema de Gobernabilidad TI, Helpdesk y Asset Management (CMDB). Desarrollado para ayudar a los administradores a visualizar rápidamente el rendimiento de especialistas, estado de tickets e inventarios. 
 
----
+## 🚀 Características Principales
 
-## 🛠 Arquitectura de Software
+- **Diseño Glassmorphism Futuro:** Experiencia de usuario inmersiva con tarjetas de efecto cristalizado (blur), esquemas pastel y acentos oscuros.
+- **Gráficos Dinámicos (Recharts):** Integración activa de gráficas multilineas, barridos y anillos con tooltips inteligentes.
+- **Enrutamiento Reactivo:** Navegación local sin recargas mediante `react-router-dom`, organizada y estructurada por "Mesa de Ayuda" y "CMDB".
+- **Exportación en Tiempo Real:** Botón disponible para empaquetar visuales en PDF listos para imprimir y mandar en reportes ejecutivos semanales.
+- **Conectado a la Nube:** Consumo directo de KPIs vía REST API proveniente de SheetDB.
 
-La aplicación separa estrictamente la capa de red (llamadas a la API), el estado global (lógica y procesamiento matemático) y la capa visual (componentes reactivos).
+## 🛠️ Tecnologías
 
-### Estructura de Carpetas
+Este proyecto adopta los stacks más eficientes de front-end modernos:
 
-```text
-src/
-├── components/          # Componentes tontos (Dumb components) y estructura global
-│   └── layout/          # Estructura del shell (Header.jsx, Sidebar.jsx)
-├── features/            # Componentes ligados al dominio de métricas (Smart features)
-│   └── dashboard/       # Todos los bloques visuales del Dashboard (Gráficos, Tablas, KPIs)
-├── hooks/               # Todo el "cerebro" matemático y uso intensivo de estados/useMemo
-│   ├── useTickets.js           # Gestiona el fetch de datos brutos
-│   └── useDashboardMetrics.js  # Toma los datos, los filtra y procesa para el render UI
-├── services/            # Capa de red externa
-│   └── api.js           # Endpoints a SheetDB
-├── App.jsx              # Punto de orquestación y ensamble (Sin lógica profunda)
-└── App.css              # Sistema de diseño, variables CSS y Theming (Light/Dark Mode)
+- **Framework:** React 19 + Vite.
+- **Routing:** React Router v7
+- **Data Viz:** Recharts 
+- **Iconografía:** Lucide React
+- **Estilos:** Vanilla CSS (Modular UI)
+
+## 📦 Instalación Rápida
+
+Sigue estos pasos para arrancar tu entorno de desarrollo en segundos una vez clonado.
+
+```bash
+# 1. Instalar las dependencias 
+npm install
+
+# 2. Levantar el servidor local
+npm run dev
+```
+
+El proyecto debería iniciar de inmediato y será accesible desde tu navegador preferido visitando normalmente la dirección [`http://localhost:5173/`](http://localhost:5173/).
+
+## 🌐 Publicación
+
+Este despliegue se encuentra orquestado y compatible de forma nativa con **GitHub Pages**. Las configuraciones están guardadas para lanzar el servidor a producción utilizando el branch `gh-pages` a través del módulo.
+
+*Generar y mandar a la nube:*
+```bash
+npm run deploy
 ```
 
 ---
-
-## 🧠 Flujo de Datos
-
-Para que cualquier desarrollador nuevo entienda por dónde viaja la información:
-
-1. **Obtención (`services/api.js`)**: Realiza una petición `fetch` al servicio `SheetDB` proporcionado.
-2. **Carga (`hooks/useTickets.js`)**: Gestiona el estado de `loading` mientras espera la promesa y expone el objeto gigante de los tickets.
-3. **Cálculo Matemática (`hooks/useDashboardMetrics.js`)**: 
-   - Aquí viven todos los ciclos intensivos (`forEach, filter, map`, agrupaciones y `useMemo`).
-   - Escucha los *filtros activos* (mes y tipos de caso elegidos por el usuario) en tiempo real para re-calcular desgloses automáticamente.
-   - Retorna objetos ligeros ya pulidos: `kpis, chartData, topClients, topAreas, unifiedBreakdown`.
-4. **Renderizado (`App.jsx` + `features/dashboard/`)**: En la vista, simplemente nos dedicamos a inyectar estos objetos pulidos a sus tarjetas visuales respectivas.
-
----
-
-## 🎨 Sistema de Diseño (CSS)
-
-- **Modo Oscuro/Claro**: Usamos variables de CSS personalizadas (`--bg-body`, `--text-main`, etc.) orquestadas desde `App.css`. 
-- **Tooltips Customizados**: Hay implementaciones exclusivas de CSS-Hover (no usamos dependencias pesadas para esto) para mostrar contenido flotante interactivo (ej. Subcategorías flotantes).
-- Todo es responsive por defecto apoyándose en Flexbox y CSS Grid.
-
----
-
-## 📦 Stack Tecnológico y Dependencias
-
-*   **Librería Principal:** ReactJS v18+ (Inicializado bajo entorno superrápido Webpack/Vite)
-*   **Iconografía:** [lucide-react](https://lucide.dev/)
-*   **Gráficos Interactivos:** [Recharts](https://recharts.org/)
-*   **API y Data:** [SheetDB](https://sheetdb.io/) (convierte la Hoja de Google en una API Rest JSON).
-
----
-
-## 🚀 Guía Rápida para Levantar el Proyecto Localmente
-
-1. Clona/Descarga este repositorio.
-2. Instala dependencias con `npm install`.
-3. Arranca el servidor de desarrollo en modo *Hot-Reload* con:
-   ```bash
-   npm run dev
-   ```
-4. Abre `http://localhost:5173` (o la ruta que indique tu terminal) en el navegador.
-
-> **💡 Nota para futuras extensiones:** Si necesitas añadir un nuevo cálculo o un nuevo gráfico analítico, **NUNCA** construyas el for/forEach dentro de los archivos visuales en la carpeta components/ o features/. Haz tu matemática centralizando todo como un `useMemo` dentro del hook `useDashboardMetrics.js` y envíalo luego como validación a la interfaz.
+*Diseñado interactiva e iterativamente con asistencia IA orientada a experiencia corporativa.*
