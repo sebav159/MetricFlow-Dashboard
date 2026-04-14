@@ -1,48 +1,65 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --primary: #4F46E5;
-  --primary-hover: #4338CA;
-  --bg-main: #F3F4F6;
-  --bg-surface: #FFFFFF;
-  --text-main: #111827;
-  --text-muted: #6B7280;
-  --border-light: #E5E7EB;
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --sidebar-width: 260px;
-  --bg-nav-hover: #EEF2FF;
-  --bg-table-header: #F9FAFB;
-  --text-danger: #9B1C1C;
-  --bg-danger: #FCE8E8;
-  --text-success: #03543F;
-  --bg-success: #DEF7EC;
-  --text-stable: #374151;
-  --bg-stable: #F3F4F6;
-  --text-info: #1E429F;
+  /* Paleta Pastel Futurista */
+  --primary: #C4B5FD; /* Lavanda */
+  --primary-hover: #A78BFA;
+  
+  --bg-main: linear-gradient(135deg, #F1F5F9, #E2E8F0); /* Degradado Azul Grisáceo */
+  
+  /* Glassmorphism Light */
+  --bg-surface: rgba(255, 255, 255, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-blur: blur(20px);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --border-light: rgba(255, 255, 255, 0.6);
+  
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem; /* Bordes muy redondeados */
+  
+  --sidebar-width: 280px;
+  --bg-nav-hover: rgba(255, 255, 255, 0.5);
+  --bg-table-header: rgba(255, 255, 255, 0.3);
+  
+  /* Colores de Acentos (Menta, Salmón, Lavanda) */
+  --text-danger: #E11D48;
+  --bg-danger: #FDA4AF; /* Rosa Salmón */
+  --text-success: #047857;
+  --bg-success: #A7F3D0; /* Verde Menta */
+  --text-stable: #334155;
+  --bg-stable: rgba(255, 255, 255, 0.4);
+  --text-info: #4338CA;
 }
 
 body.dark {
-  --primary: #818CF8;
-  --primary-hover: #6366F1;
-  --bg-main: #111827;
-  --bg-surface: #1F2937;
-  --text-main: #F3F4F6;
-  --text-muted: #9CA3AF;
-  --border-light: #374151;
-  --bg-nav-hover: #374151;
-  --bg-table-header: #111827;
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
-  --text-danger: #FCA5A5;
-  --bg-danger: rgba(239, 68, 68, 0.15);
-  --text-success: #6EE7B7;
-  --bg-success: rgba(16, 185, 129, 0.15);
-  --text-stable: #D1D5DB;
-  --bg-stable: rgba(156, 163, 175, 0.2);
-  --text-info: #93C5FD;
+  --primary: #A78BFA; /* Lavanda */
+  --primary-hover: #C4B5FD;
+  
+  --bg-main: linear-gradient(135deg, #0F172A, #1E293B); /* Degradado oscuro azulado */
+  
+  /* Glassmorphism Dark */
+  --bg-surface: rgba(15, 23, 42, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(24px);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border-light: rgba(255, 255, 255, 0.05);
+  
+  --bg-nav-hover: rgba(255, 255, 255, 0.08);
+  --bg-table-header: rgba(15, 23, 42, 0.3);
+  
+  --text-danger: #FDA4AF;
+  --bg-danger: rgba(253, 164, 175, 0.15);
+  --text-success: #A7F3D0;
+  --bg-success: rgba(167, 243, 208, 0.15);
+  --text-stable: #E2E8F0;
+  --bg-stable: rgba(255, 255, 255, 0.05);
+  --text-info: #818CF8;
 }
 
 * {
@@ -52,14 +69,17 @@ body.dark {
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-main);
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  background: var(--bg-main);
+  background-attachment: fixed; /* Mantiene la consistencia del degradado */
   color: var(--text-main);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   color: var(--text-main);
+  letter-spacing: -0.02em; /* Toque moderno geométrico */
 }

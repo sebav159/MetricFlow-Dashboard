@@ -1,5 +1,5 @@
 import React from 'react';
-import { ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { ComposedChart, Area, Line, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 export function TrendChart({ chartData, allMonths, selectedMonths, setSelectedMonths }) {
   return (
@@ -20,9 +20,10 @@ export function TrendChart({ chartData, allMonths, selectedMonths, setSelectedMo
                   fontSize: '0.75rem',
                   fontWeight: 500,
                   cursor: 'pointer',
-                  border: isSelected ? `1px solid var(--primary)` : `1px solid var(--border-light)`,
-                  backgroundColor: isSelected ? 'var(--primary)' : 'transparent',
+                  border: isSelected ? `1px solid var(--primary)` : `1px solid var(--glass-border)`,
+                  backgroundColor: isSelected ? 'var(--primary)' : 'var(--bg-surface)',
                   color: isSelected ? '#FFFFFF' : 'var(--text-muted)',
+                  backdropFilter: 'var(--glass-blur)',
                   transition: 'all 0.2s',
                 }}
               >
@@ -53,19 +54,32 @@ export function TrendChart({ chartData, allMonths, selectedMonths, setSelectedMo
       <div style={{ width: '100%', height: 350 }}>
         <ResponsiveContainer>
           <ComposedChart data={chartData.filter(d => selectedMonths.includes(d.name))} margin={{ top: 20, right: 20, left: 0, bottom: 20 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-light)" />
-            <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#6B7280' }} />
-            <YAxis yAxisId="left" tick={{ fontSize: 12, fill: '#6B7280' }} orientation="left" />
-            <YAxis yAxisId="right" tick={{ fontSize: 12, fill: '#6B7280' }} orientation="right" tickFormatter={(v) => `${v}%`} />
+            <defs>
+              <linearGradient id="colorInc" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#C4B5FD" stopOpacity={0.85}/>
+                <stop offset="95%" stopColor="#C4B5FD" stopOpacity={0.1}/>
+              </linearGradient>
+              <linearGradient id="colorReq" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#A7F3D0" stopOpacity={0.85}/>
+                <stop offset="95%" stopColor="#A7F3D0" stopOpacity={0.1}/>
+              </linearGradient>
+            </defs>
+            
+            <XAxis dataKey="name" tick={{ fontSize: 12, fill: 'var(--text-muted)' }} axisLine={false} tickLine={false} />
+            <YAxis yAxisId="left" tick={{ fontSize: 12, fill: 'var(--text-muted)' }} orientation="left" axisLine={false} tickLine={false} />
+            <YAxis yAxisId="right" tick={{ fontSize: 12, fill: 'var(--text-muted)' }} orientation="right" tickFormatter={(v) => `${v}%`} axisLine={false} tickLine={false} />
+            
             <Tooltip 
-              contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }}
-              cursor={{ fill: 'rgba(79, 70, 229, 0.05)' }}
+              contentStyle={{ borderRadius: '16px', border: '1px solid var(--glass-border)', background: 'var(--bg-surface)', backdropFilter: 'var(--glass-blur)', boxShadow: 'var(--glass-shadow)', color: 'var(--text-main)' }}
+              cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }}
             />
             <Legend wrapperStyle={{ paddingTop: '20px' }} />
-            <Bar yAxisId="left" dataKey="incidentes" name="Incidentes" fill="#4F46E5" radius={[4, 4, 0, 0]} barSize={24} />
-            <Bar yAxisId="left" dataKey="requerimientos" name="Requerimientos" fill="#38BDF8" radius={[4, 4, 0, 0]} barSize={24} />
-            <Line yAxisId="right" type="monotone" dataKey="inc_pct" name="Var. Incidentes (%)" stroke="#EF4444" strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 6 }} />
-            <Line yAxisId="right" type="monotone" dataKey="req_pct" name="Var. Requerimientos (%)" stroke="#F59E0B" strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 6 }} />
+            
+            <Area yAxisId="left" type="monotone" dataKey="incidentes" name="Incidentes" stroke="#C4B5FD" fillOpacity={1} fill="url(#colorInc)" strokeWidth={3} />
+            <Area yAxisId="left" type="monotone" dataKey="requerimientos" name="Requerimientos" stroke="#A7F3D0" fillOpacity={1} fill="url(#colorReq)" strokeWidth={3} />
+            
+            <Line yAxisId="right" type="monotone" dataKey="inc_pct" name="Var. Incidentes (%)" stroke="#FDA4AF" strokeWidth={2.5} dot={{ r: 4, strokeWidth: 2, fill: 'var(--bg-main)' }} activeDot={{ r: 7 }} />
+            <Line yAxisId="right" type="monotone" dataKey="req_pct" name="Var. Requerimientos (%)" stroke="#FBBF24" strokeWidth={2.5} dot={{ r: 4, strokeWidth: 2, fill: 'var(--bg-main)' }} activeDot={{ r: 7 }} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
