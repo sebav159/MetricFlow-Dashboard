@@ -1,0 +1,149 @@
+/* Specialists Header */
+.specialists-header {
+  margin-bottom: -0.5rem;
+}
+
+.specialists-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+}
+
+.specialists-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* KPIs Específicos */
+.spec-kpi {
+  transition: all 0.3s ease;
+}
+
+.spec-kpi:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.15);
+}
+
+.kpi-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.trophy-icon { background-color: rgba(245, 158, 11, 0.15); color: #D97706; }
+.users-icon { background-color: rgba(16, 185, 129, 0.15); color: #059669; }
+.trend-icon { background-color: rgba(59, 130, 246, 0.15); color: #2563EB; }
+.alert-icon { background-color: rgba(239, 68, 68, 0.15); color: #DC2626; }
+
+.text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: 100%;
+}
+
+/* Charts Grid para los Especialistas */
+.charts-grid-spec {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media(min-width: 1024px) {
+  .charts-grid-spec {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.col-span-full {
+  grid-column: 1 / -1;
+}
+
+.spec-chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tabla de Especialistas Específica */
+.spec-table th.text-center, .spec-table td.text-center {
+  text-align: center;
+}
+
+.spec-name {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.group-badge {
+  background-color: var(--bg-stable);
+  color: var(--text-stable);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.count-inc {
+  color: #EF4444; /* Rojo suave para incidentes */
+  font-weight: 600;
+}
+
+.count-req {
+  color: #3B82F6; /* Azul para requerimientos */
+  font-weight: 600;
+}
+
+.count-sep {
+  color: var(--text-muted);
+  margin: 0 0.25rem;
+}
+
+.reincidence-badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.reincidence-badge.danger {
+  background-color: var(--bg-danger);
+  color: var(--text-danger);
+}
+
+.reincidence-badge.warning {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #D97706;
+}
+
+.reincidence-badge.success {
+  background-color: var(--bg-success);
+  color: var(--text-success);
+}
+
+.specialty-col {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+.specialist-name-value {
+  font-size: 1.15rem !important; /* Más pequeño que el 1.75rem por defecto */
+  line-height: 1.25 !important;
+  white-space: normal !important; /* Permite múltiples líneas */
+  word-break: break-word; /* Evita que rompa el contenedor si no hay espacios */
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Máximo 2 líneas */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 0.25rem;
+}

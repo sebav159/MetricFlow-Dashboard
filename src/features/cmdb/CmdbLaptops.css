@@ -1,0 +1,65 @@
+/* CMDB Especificos CSS */
+.cmdb-kpi {
+  transition: all 0.3s ease;
+}
+
+.cmdb-kpi:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.15);
+}
+
+.total-icon { background-color: rgba(99, 102, 241, 0.15); color: #4F46E5; }
+.operative-icon { background-color: rgba(16, 185, 129, 0.15); color: #059669; }
+.usage-icon { background-color: rgba(245, 158, 11, 0.15); color: #D97706; }
+.stock-icon { background-color: rgba(139, 92, 246, 0.15); color: #7C3AED; }
+
+.cmdb-table th {
+  text-transform: uppercase;
+}
+
+.hw-badge {
+  background-color: var(--bg-stable);
+  color: var(--text-stable);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.text-secondary {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.text-micro {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.avail-badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+  white-space: nowrap;
+  background-color: rgba(107, 114, 128, 0.15);
+  color: var(--text-muted);
+}
+
+.avail-badge.en-uso {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: #2563EB;
+}
+
+.avail-badge.stock {
+  background-color: rgba(139, 92, 246, 0.15);
+  color: #7C3AED;
+}
