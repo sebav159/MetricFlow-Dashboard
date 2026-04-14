@@ -43,23 +43,19 @@ export function UnifiedBreakdown({ unifiedBreakdown, filterType, setFilterType, 
                  <td colSpan="3" style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>No se encontraron datos para estos parámetros de búsqueda.</td>
               </tr>
             ) : unifiedBreakdown.map((item, idx) => {
-              const themeColor = filterType === 'Incidente' ? '#EF4444' : '#3B82F6';
-              const themeBg = filterType === 'Incidente' ? '#FEF2F2' : '#EFF6FF';
-              const themeBar = filterType === 'Incidente' ? '#F87171' : '#60A5FA';
-              
               return (
                 <tr key={`unified-break-${idx}`}>
                   <td style={{ fontWeight: 600 }}>{item.area}</td>
-                  <td style={{ fontWeight: 600, color: themeColor }}>{item.total}</td>
+                  <td style={{ fontWeight: 600, color: 'var(--primary)' }}>{item.total}</td>
                   <td style={{ padding: '1rem' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                       {item.details.map((cat, i) => (
                         <div key={i} className="custom-tooltip-wrapper" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', transition: 'transform 0.15s ease' }} onMouseEnter={e => e.currentTarget.style.transform = 'translateX(4px)'} onMouseLeave={e => e.currentTarget.style.transform = 'none'}>
                           <div style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--text-main)', width: '200px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{cat.name}</div>
-                          <div style={{ flex: 1, backgroundColor: themeBg, height: '6px', borderRadius: '4px', overflow: 'hidden' }}>
-                            <div style={{ width: `${(cat.count / item.total) * 100}%`, backgroundColor: themeBar, height: '100%', borderRadius: '4px' }}></div>
+                          <div style={{ flex: 1, backgroundColor: 'var(--bg-table-header)', height: '12px', borderRadius: '6px', overflow: 'hidden' }}>
+                            <div style={{ width: `${(cat.count / item.total) * 100}%`, background: 'linear-gradient(90deg, #A7F3D0, #FDA4AF)', height: '100%', borderRadius: '6px' }}></div>
                           </div>
-                          <div style={{ fontSize: '0.8rem', fontWeight: 600, color: themeColor, width: '28px', textAlign: 'right' }}>{cat.count}</div>
+                          <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#FDA4AF', width: '28px', textAlign: 'right' }}>{cat.count}</div>
 
                           <div className="custom-tooltip">
                             {cat.tooltip}
